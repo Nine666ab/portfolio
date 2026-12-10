@@ -25,6 +25,18 @@
   var mPrev = document.getElementById("modalPrev");
   var mNext = document.getElementById("modalNext");
   var mClose = document.getElementById("modalClose");
+  var progressEl = document.getElementById("progress");
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealer = (!reduce && "IntersectionObserver" in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add("in");
+          revealer.unobserve(en.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 })
+    : null;
 
   var active = "all";
   var view = works.slice();
@@ -75,7 +87,7 @@
       var card = document.createElement("button");
       card.type = "button";
       card.className = "card";
-      card.style.animationDelay = Math.min(i, 12) * 34 + "ms";
+      card.style.transitionDelay = Math.min(i, 10) * 38 + "ms";
       card.setAttribute("aria-label", (work.type === "video" ? "播放 " : "查看 ") + work.title);
 
       var media = document.createElement("span");
@@ -118,6 +130,7 @@
       card.appendChild(meta);
       card.addEventListener("click", function () { open(i, card); });
       grid.appendChild(card);
+      if (revealer) revealer.observe(card); else card.classList.add("in");
     });
     syncCount();
   }
@@ -196,10 +209,23 @@
     touchX = null;
   }, { passive: true });
 
-  function onScroll() {
+  var ticking = false;
+  function updateScrollUI() {
     if (masthead) masthead.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (progressEl) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 0 ? window.scrollY / h : 0;
+      progressEl.style.transform = "scaleX(" + Math.max(0, Math.min(1, p)).toFixed(4) + ")";
+    }
+    ticking = false;
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateScrollUI);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
 
   buildFilters();
