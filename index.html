@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="朱剑霄的电商 AI 视觉与影像作品集：AI 短视频、虚拟模特、时尚居家系列、电商详情、门店视觉与图案包装。" />
+  <meta property="og:title" content="朱剑霄 · 电商 AI 视觉与影像作品集" />
+  <meta property="og:description" content="34 件作品：9 条 AI 时尚短片、9 组居家系列、5 套同模特换装、电商详情、门店视觉与图案包装。" />
+  <title>朱剑霄 · 电商 AI 视觉与影像作品集</title>
+  <style>
+    :root{
+      --paper:#f7f5f0;
+      --paper-2:#efece4;
+      --ink:#1b1b18;
+      --ink-soft:#3a3a34;
+      --muted:#6f6b62;
+      --line:#e0dbcf;
+      --line-strong:#c9c2b2;
+      --accent:#9b7b54;
+      --dark:#121210;
+      --on-dark:#f3efe6;
+      --display:"Noto Serif CJK SC","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+      --body:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+      --ease:cubic-bezier(.22,.7,.2,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+    img{display:block;max-width:100%}
+    ::selection{background:var(--accent);color:#fff}
+    :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+
+    .shell{width:min(1480px,calc(100% - 72px));margin:0 auto}
+    @media(max-width:820px){.shell{width:calc(100% - 32px)}}
+
+    /* ---------- header ---------- */
+    .masthead{position:sticky;top:0;z-index:40;background:rgba(247,245,240,.8);-webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s var(--ease),background .25s var(--ease)}
+    .masthead.is-scrolled{border-bottom-color:var(--line)}
+    .masthead-inner{height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:baseline;gap:10px}
+    .brand b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:.06em}
+    .brand span{font-size:9px;letter-spacing:.18em;color:var(--muted)}
+    .nav{display:flex;align-items:center;gap:26px;font-size:11px;letter-spacing:.06em}
+    .nav a{position:relative;padding:4px 0;color:var(--ink-soft)}
+    .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+    .nav a:hover{color:var(--ink)}
+    .nav a:hover::after{transform:scaleX(1)}
+    @media(max-width:600px){.brand span{display:none}.nav{gap:16px;font-size:10px}}
+
+    /* ---------- intro ---------- */
+    .intro{padding:52px 0 24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:end}
+    .intro .eyebrow{display:block;font-size:9px;letter-spacing:.24em;color:var(--accent);margin-bottom:22px}
+    .intro h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,5.4vw,70px);line-height:1.06;letter-spacing:-.055em}
+    .intro h1 em{font-style:normal}
+    .intro-side{font-size:12px;line-height:1.95;color:var(--muted);padding-bottom:8px}
+    .intro-side b{display:block;color:var(--ink);font-weight:500;font-size:13px;margin-bottom:10px}
+    .intro-side .links{display:flex;gap:14px;margin-top:16px;font-size:11px;color:var(--ink)}
+    .intro-side .links a{border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:border-color .2s,color .2s}
+    .intro-side .links a:hover{color:var(--accent);border-color:var(--accent)}
+    @media(max-width:900px){.intro{grid-template-columns:1fr;gap:20px;padding:34px 0 18px}.intro-side{max-width:520px}}
+
+    /* ---------- filter bar ---------- */
+    .filters{position:sticky;top:66px;z-index:30;background:rgba(247,245,240,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .filters-inner{display:flex;align-items:center;gap:8px;height:52px;overflow-x:auto;scrollbar-width:none}
+    .filters-inner::-webkit-scrollbar{display:none}
+    @media(max-width:600px){.filters-inner{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,#000 88%,transparent 100%)}}
+    .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border:1px solid transparent;border-radius:999px;font-size:11px;letter-spacing:.04em;color:var(--muted);transition:background .2s var(--ease),color .2s,border-color .2s}
+    .chip:hover{color:var(--ink);border-color:var(--line-strong)}
+    .chip.is-active{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
+    .chip span{font-size:9px;opacity:.6}
+    .filters .count{margin-left:auto;padding-left:16px;font-size:10px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+    @media(max-width:600px){.filters{top:57px}.filters .count{display:none}.masthead-inner{height:57px}}
+
+    /* ---------- grid ---------- */
+    .grid-wrap{padding:26px 0 90px}
+    .grid{column-count:4;column-gap:16px}
+    @media(max-width:1200px){.grid{column-count:3}}
+    @media(max-width:860px){.grid{column-count:2;column-gap:12px}.card-sub{display:none}.card-meta{padding-top:7px}.card-title{font-size:12px}}
+    .card{break-inside:avoid;margin:0 0 16px;display:block;width:100%;text-align:left;animation:rise .55s var(--ease) both}
+    .card-media{position:relative;display:block;overflow:hidden;background:var(--paper-2)}
+    .card-media img{width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .6s var(--ease),transform .9s var(--ease)}
+    .card-media img.is-loaded{opacity:1}
+    .card:hover .card-media img{transform:scale(1.045)}
+    .card-tag{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;background:rgba(18,18,16,.72);color:#f3efe6;font-size:9px;letter-spacing:.1em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+    .card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 2px 0}
+    .card-title{font-size:12.5px;line-height:1.5;letter-spacing:.01em;transition:color .2s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card:hover .card-title{color:var(--accent)}
+    .card-sub{font-size:9px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+    /* ---------- about ---------- */
+    .about{border-top:1px solid var(--line);padding:78px 0 88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+    .about h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.15;letter-spacing:-.04em}
+    .about p{font-size:12.5px;line-height:2;color:var(--muted)}
+    .about p + p{margin-top:14px}
+    .about .contacts{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;font-size:11.5px;color:var(--ink)}
+    .about .contacts strong{font-weight:500}
+    .about .contacts .muse-link{border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:color .2s,border-color .2s}
+    .about .contacts .muse-link:hover{color:var(--accent);border-color:var(--accent)}
+    @media(max-width:900px){.about{grid-template-columns:1fr;gap:26px;padding:56px 0}}
+
+    footer{border-top:1px solid var(--line)}
+    .footer-inner{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:9px;letter-spacing:.14em;color:var(--muted)}
+
+    /* ---------- modal ---------- */
+    .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(247,245,240,.86);-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%)}
+    .modal.open{display:flex;animation:fade .25s var(--ease) both}
+    .modal-box{position:relative;width:min(1120px,100%);max-height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line);overflow:hidden;animation:pop .3s var(--ease) both}
+    .modal-stage{background:var(--dark);display:flex;align-items:center;justify-content:center;min-height:320px;max-height:calc(100vh - 52px)}
+    .modal-stage img,.modal-stage video{max-width:100%;max-height:calc(100vh - 54px);width:auto;display:block}
+    .modal-stage video{width:100%;background:#000}
+    .modal-side{padding:34px 32px;display:flex;flex-direction:column}
+    .modal-no{font-size:9px;letter-spacing:.18em;color:var(--accent)}
+    .modal-title{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.3;letter-spacing:-.02em;margin:14px 0 12px}
+    .modal-spec{margin-top:12px;font-size:10px;letter-spacing:.12em;color:var(--muted)}
+    .modal-desc{font-size:12px;line-height:2;color:var(--muted);margin-top:10px}
+    .modal-nav{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;gap:14px;font-size:11px;letter-spacing:.06em}
+    .modal-nav button{display:inline-flex;align-items:center;gap:6px;padding:8px 0;color:var(--ink-soft);transition:color .2s,opacity .2s}
+    .modal-nav button:hover{color:var(--accent)}
+    .modal-close{position:absolute;top:14px;right:14px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(247,245,240,.92);border:1px solid var(--line);font-size:17px;line-height:1;transition:background .2s,transform .2s}
+    .modal-close:hover{background:var(--ink);color:var(--on-dark);transform:rotate(90deg)}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+    @media(max-width:820px){
+      .modal{padding:0}
+      .modal-box{grid-template-columns:1fr;max-height:100vh;height:100%;border:0}
+      .modal-stage{max-height:64vh;min-height:0}
+      .modal-stage img,.modal-stage video{max-height:64vh}
+      .modal-side{padding:22px 20px 28px}
+      .modal-title{font-size:21px;margin:10px 0 8px}
+      .modal-nav{padding-top:18px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .card,.modal-box,.modal.open{animation:none!important}
+      .card-media img{transition:none}
+    }
+  </style>
+  <style id="asset-index">
+    /* 发布打包用的资源索引：选择器不被任何元素使用，浏览器不会下载，仅用于收集依赖 */
+    .asset-index{background-image:
+      url("assets/images/detail-01.jpg"),
+      url("assets/images/detail-02.jpg"),
+      url("assets/images/detail-02-thumb.jpg"),
+      url("assets/images/detail-03.jpg"),
+      url("assets/images/detail-04.jpg"),
+      url("assets/images/lazy-01.jpg"),
+      url("assets/images/lazy-02.jpg"),
+      url("assets/images/lazy-03.jpg"),
+      url("assets/images/lazy-04.jpg"),
+      url("assets/images/lazy-05.jpg"),
+      url("assets/images/lazy-06.jpg"),
+      url("assets/images/lazy-07.jpg"),
+      url("assets/images/lazy-08.jpg"),
+      url("assets/images/lazy-09.jpg"),
+      url("assets/images/model-01.jpg"),
+      url("assets/images/model-02.jpg"),
+      url("assets/images/model-03.jpg"),
+      url("assets/images/model-04.jpg"),
+      url("assets/images/model-05.jpg"),
+      url("assets/images/pattern-01.jpg"),
+      url("assets/images/pattern-02.jpg"),
+      url("assets/images/pattern-03.jpg"),
+      url("assets/images/pattern-04.jpg"),
+      url("assets/images/pattern-05.jpg"),
+      url("assets/images/store-01.jpg"),
+      url("assets/images/store-02.jpg"),
+      url("assets/images/video-02-poster.jpg"),
+      url("assets/images/video-03-poster.jpg"),
+      url("assets/images/video-04-poster.jpg"),
+      url("assets/images/video-05-poster.jpg"),
+      url("assets/images/video-06-poster.jpg"),
+      url("assets/images/video-07-poster.jpg"),
+      url("assets/images/video-08-poster.jpg"),
+      url("assets/images/video-09-poster.jpg"),
+      url("assets/images/video-10-poster.jpg"),
+      url("assets/videos/video-02.mp4"),
+      url("assets/videos/video-03.mp4"),
+      url("assets/videos/video-04.mp4"),
+      url("assets/videos/video-05.mp4"),
+      url("assets/videos/video-06.mp4"),
+      url("assets/videos/video-07.mp4"),
+      url("assets/videos/video-08.mp4"),
+      url("assets/videos/video-09.mp4"),
+      url("assets/videos/video-10.mp4");}
+  </style>
+</head>
+<body>
+  <header class="masthead" id="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top"><b>朱剑霄</b><span>AI VISUAL &amp; MOTION</span></a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#works">作品</a>
+        <a href="#about">关于</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="shell intro">
+      <div>
+        <span class="eyebrow">电商 AI 视觉 · 影像与短片</span>
+        <h1>让 AI 拍出<br /><em>真实的时尚。</em></h1>
+      </div>
+      <div class="intro-side">
+        <b>朱剑霄 / 杭州</b>
+        <p>用 ComfyUI、RunningHub 与影像叙事，把服装从虚拟模特做到成片。2020 年起做视觉，目前专注电商内容。</p>
+        <div class="links"><a href="tel:19817178067">19817178067</a><a href="mailto:843327580@qq.com">邮箱</a></div>
+      </div>
+    </section>
+
+    <section class="filters" id="works">
+      <div class="shell filters-inner" id="filters"></div>
+    </section>
+
+    <div class="shell grid-wrap">
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <section class="shell about" id="about">
+      <div>
+        <h2>从一张图，<br />到一支片子。</h2>
+      </div>
+      <div>
+        <p>按人、衣服、场景分层：LoRA 锁人物，SAM3 遮罩做局部重绘，再与原图合成，保持面料纹理和五官稳定。同一批素材再往下走一步，就是多景别的短片。</p>
+        <p>这支童装广告全程只有一个机位——摄影机放进洗衣机滚筒，从内往外拍两个孩子。整条的说服力全在那圈圆形画框和舱门打进来的逆光，所以我没有加字幕、没有加转场，连衣服上的品牌字样都一并擦掉了。</p>
+        <div class="contacts">
+          <span>电话 <strong>19817178067</strong></span>
+          <span>邮箱 <strong>843327580@qq.com</strong></span>
+          <span><a class="muse-link" href="https://muse.ai/s/zhu-jian-xiao-shi-pin-zuo-pin-ji-kj6xqjaixbxax04/zZcRSp-4ndsi2Xmm_wJomQ_4-tFMeavLjxs0G1FTVZc" target="_blank" rel="noopener">完整视频集 ↗</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner"><span>朱剑霄 © 2026</span><span>AI VISUAL &amp; MOTION · 杭州</span></div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="作品预览">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭">&times;</button>
+      <div class="modal-stage" id="modalStage"></div>
+      <div class="modal-side">
+        <span class="modal-no" id="modalNo">01 / 34</span>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-spec" id="modalSpec"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-nav">
+          <button id="modalPrev" type="button">← 上一件</button>
+          <button id="modalNext" type="button">下一件 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/works.js"></script>
+  <script src="assets/site.js"></script>
+
+  <div hidden aria-hidden="true" class="asset-bundle" style="display:none">
+      <video preload="none" muted playsinline src="assets/videos/video-10.mp4" poster="assets/images/video-10-poster.jpg"></video>
+      <video preload="none" muted playsinline src="assets/videos/video-08.mp4" poster="assets/images/video-08-poster.jpg"></video>
+      <video preload="none" muted playsinline src="assets/videos/video-09.mp4" poster="assets/images/video-09-poster.jpg"></video>
+      <video preload="none" muted playsinline src="assets/videos/video-02.mp4" poster="assets/images/video-02-poster.jpg"></video>
+      <video preload="none" muted playsinline src="assets/videos/video-03.mp4" poster="assets/images/video-03-poster.jpg"></video>
+      <video preload="none" muted playsinline src="assets/videos/video-04.mp4" poster="assets/images/video-04-poster.jpg"></video>
+      <video preload="none" muted playsinline src="assets/videos/video-05.mp4" poster="assets/images/video-05-poster.jpg"></video>
+      <video preload="none" muted playsinline src="assets/videos/video-06.mp4" poster="assets/images/video-06-poster.jpg"></video>
+      <video preload="none" muted playsinline src="assets/videos/video-07.mp4" poster="assets/images/video-07-poster.jpg"></video>
+  </div>
+</body>
+</html>
