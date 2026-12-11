@@ -87,6 +87,9 @@
       var card = document.createElement("button");
       card.type = "button";
       card.className = "card";
+      // 极端比例的图需要单独布局：围挡类超宽图跨两列保持原比例，长图卡片显示顶部
+      if (work.ratio === "rwide") card.className += " card-wide";
+      if (work.tall) card.className += " card-tall";
       card.style.transitionDelay = Math.min(i, 10) * 38 + "ms";
       card.setAttribute("aria-label", (work.type === "video" ? "播放 " : "查看 ") + work.title);
 
