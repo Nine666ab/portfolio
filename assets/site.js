@@ -100,7 +100,8 @@
       var img = document.createElement("img");
       img.src = work.poster || work.thumb || work.src;
       img.alt = work.title;
-      img.loading = i < 8 ? "eager" : "lazy";
+      img.loading = i < 4 ? "eager" : "lazy";
+      img.fetchPriority = i < 3 ? "high" : "low";
       img.decoding = "async";
       if (img.complete && img.naturalWidth) img.className = "is-loaded";
       else img.addEventListener("load", function () { img.className = "is-loaded"; });
