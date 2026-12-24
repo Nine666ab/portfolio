@@ -238,6 +238,17 @@ window.PORTFOLIO_WORKS = [
   {
     "type": "image",
     "cat": "detail",
+    "title": "燕麦针织开衫详情页 · 长图",
+    "meta": "韩系ins女装 · 点击看全图",
+    "ratio": "r34",
+    "desc": "按天猫销量款8屏结构复刻的女装详情页：形象首屏、版型平铺、上身垂感、品质面料、产品信息、尺码表与指数、搭配推荐、模特信息与洗护。AI模特图，韩系ins低饱和质感。",
+    "tall": true,
+    "src": "assets/images/detail-05.webp",
+    "thumb": "assets/images/detail-05-thumb.webp"
+  },
+  {
+    "type": "image",
+    "cat": "detail",
     "title": "皮衣高清复刻 · 四格详情图",
     "meta": "无模特 · 白底复刻",
     "ratio": "r43",
