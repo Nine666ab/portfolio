@@ -1,0 +1,9 @@
+﻿{
+  "name": "portfolio",
+  "installCommand": "",
+  "buildCommand": "",
+  "assets": {
+    "directory": "./",
+    "notFoundStrategy": "404Page"
+  }
+}
